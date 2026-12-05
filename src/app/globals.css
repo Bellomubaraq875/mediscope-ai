@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (single source of truth; used via Tailwind utilities like bg-canvas, text-ink, rounded-card) ---------- */
+@theme {
+  /* Text */
+  --color-ink: #0b2540;          /* deep navy: headings, primary text */
+  --color-ink-soft: #33485f;     /* body text */
+  --color-ink-muted: #566b82;    /* secondary text (AA on white and canvas) */
+
+  /* Surfaces & borders */
+  --color-canvas: #f4f7fa;
+  --color-surface: #ffffff;
+  --color-line: #dbe4ee;
+  --color-line-strong: #bccadb;
+
+  /* Primary: medical blue */
+  --color-brand-50: #eaf2fd;
+  --color-brand-100: #d5e6fb;
+  --color-brand-600: #175cc4;
+  --color-brand-700: #114a9f;
+  --color-brand-800: #0d3b80;
+
+  /* Secondary: teal accent */
+  --color-accent-50: #e4f5f3;
+  --color-accent-600: #0b8580;
+  --color-accent-700: #076761;
+
+  /* Urgency states */
+  --color-low-bg: #e8f6ee;   --color-low-fg: #14663f;   --color-low-line: #a9dcc0;
+  --color-medium-bg: #fdf3dc; --color-medium-fg: #7a4a00; --color-medium-line: #f0cf86;
+  --color-high-bg: #fdecea;  --color-high-fg: #a3231a;  --color-high-line: #f2a7a1;
+
+  /* Typography: system stack, so no third-party font requests are made */
+  --font-sans: ui-sans-serif, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Shape & elevation */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+  --shadow-card: 0 1px 2px rgb(11 37 64 / 0.05), 0 12px 28px -16px rgb(11 37 64 / 0.16);
+  --shadow-raised: 0 2px 4px rgb(11 37 64 / 0.06), 0 24px 48px -24px rgb(11 37 64 / 0.28);
+}
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--color-canvas); color: var(--color-ink-soft); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: var(--color-brand-100); color: var(--color-ink); }
+
+:focus-visible { outline: 3px solid var(--color-brand-600); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Shared form control (inputs, select, textarea) */
+.control {
+  width: 100%;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  padding: 0.75rem 0.9rem;
+  color: var(--color-ink);
+  font-size: 1rem; /* 16px prevents iOS zoom-on-focus */
+  line-height: 1.5;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.control::placeholder { color: #71859b; }
+.control:hover { border-color: var(--color-ink-muted); }
+.control:focus-visible { outline: none; border-color: var(--color-brand-600); box-shadow: 0 0 0 4px rgb(23 92 196 / 0.18); }
+.control[aria-invalid="true"] { border-color: var(--color-high-fg); }
