@@ -2,70 +2,247 @@
 
 /* ---------- Design tokens (single source of truth; used via Tailwind utilities like bg-canvas, text-ink, rounded-card) ---------- */
 @theme {
-  /* Text */
-  --color-ink: #0b2540;          /* deep navy: headings, primary text */
-  --color-ink-soft: #33485f;     /* body text */
-  --color-ink-muted: #566b82;    /* secondary text (AA on white and canvas) */
+  /* Text: near-black neutral */
+  --color-ink: #14181d;
+  --color-ink-soft: #3a4048;
+  --color-ink-muted: #5f6670;
 
   /* Surfaces & borders */
-  --color-canvas: #f4f7fa;
+  --color-canvas: #f6f7f8;
   --color-surface: #ffffff;
-  --color-line: #dbe4ee;
-  --color-line-strong: #bccadb;
+  --color-line: #e3e5e8;
+  --color-line-strong: #c9ced4;
 
-  /* Primary: medical blue */
-  --color-brand-50: #eaf2fd;
-  --color-brand-100: #d5e6fb;
-  --color-brand-600: #175cc4;
-  --color-brand-700: #114a9f;
-  --color-brand-800: #0d3b80;
+  /* Brand accent: raspberry (badges, icon tiles, highlights, focus). Primary buttons are charcoal. */
+  --color-brand-50: #fbeef2;
+  --color-brand-100: #f6d9e2;
+  --color-brand-500: #c23a62;
+  --color-brand-600: #b02a4f;
+  --color-brand-700: #8f2142;
+  --color-brand-800: #741a36;
 
-  /* Secondary: teal accent */
-  --color-accent-50: #e4f5f3;
-  --color-accent-600: #0b8580;
-  --color-accent-700: #076761;
+  /* Neutral slate accent (secondary icons, done states) */
+  --color-accent-50: #eef2f3;
+  --color-accent-100: #dde5e8;
+  --color-accent-600: #4d6672;
+  --color-accent-700: #38505b;
 
-  /* Urgency states */
-  --color-low-bg: #e8f6ee;   --color-low-fg: #14663f;   --color-low-line: #a9dcc0;
-  --color-medium-bg: #fdf3dc; --color-medium-fg: #7a4a00; --color-medium-line: #f0cf86;
-  --color-high-bg: #fdecea;  --color-high-fg: #a3231a;  --color-high-line: #f2a7a1;
+  /* Charcoal: primary buttons and the closing panel */
+  --color-charcoal: #181b20;
+  --color-charcoal-soft: #2a2e35;
+
+  /* Urgency states (kept distinct from the raspberry brand accent; every state is also labelled in text) */
+  --color-low-bg: #e8f6ee;
+  --color-low-fg: #14663f;
+  --color-low-line: #a9dcc0;
+  --color-medium-bg: #fdf3dc;
+  --color-medium-fg: #7a4a00;
+  --color-medium-line: #f0cf86;
+  --color-high-bg: #fdecea;
+  --color-high-fg: #a3231a;
+  --color-high-line: #f2a7a1;
 
   /* Typography: system stack, so no third-party font requests are made */
-  --font-sans: ui-sans-serif, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: ui-sans-serif, "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* Shape & elevation */
-  --radius-control: 0.75rem;
+  --radius-control: 0.8rem;
   --radius-card: 1.25rem;
   --radius-panel: 1.75rem;
-  --shadow-card: 0 1px 2px rgb(11 37 64 / 0.05), 0 12px 28px -16px rgb(11 37 64 / 0.16);
-  --shadow-raised: 0 2px 4px rgb(11 37 64 / 0.06), 0 24px 48px -24px rgb(11 37 64 / 0.28);
+  --shadow-card: 0 1px 2px rgb(20 24 29 / 0.04), 0 10px 26px -16px rgb(20 24 29 / 0.18);
+  --shadow-raised: 0 2px 4px rgb(20 24 29 / 0.05), 0 28px 56px -26px rgb(20 24 29 / 0.32);
+  --shadow-glow: 0 12px 28px -12px rgb(20 24 29 / 0.55);
 }
 
-:root { color-scheme: light; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { margin: 0; background: var(--color-canvas); color: var(--color-ink-soft); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-::selection { background: var(--color-brand-100); color: var(--color-ink); }
+:root {
+  color-scheme: light;
+}
 
-:focus-visible { outline: 3px solid var(--color-brand-600); outline-offset: 2px; border-radius: 4px; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink-soft);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-brand-100);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Decorative surfaces ---------- */
+.hero-bg {
+  background:
+    radial-gradient(40rem 24rem at 0% 100%, rgb(176 42 79 / 0.1), transparent 62%),
+    radial-gradient(48rem 24rem at 100% 0%, rgb(143 160 168 / 0.25), transparent 62%),
+    var(--color-canvas);
+}
+
+/* The large rounded hero panel: grey-blue field with a raspberry glow in the lower-left corner. */
+.hero-panel {
+  background:
+    radial-gradient(34rem 26rem at 6% 96%, rgb(176 42 79 / 0.6), transparent 66%),
+    radial-gradient(30rem 22rem at 72% 38%, rgb(255 255 255 / 0.55), transparent 70%),
+    linear-gradient(180deg, #c3cfd3 0%, #d2dadd 58%, #dccfd5 100%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(20 24 29 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+}
+
+.gradient-brand {
+  background: linear-gradient(135deg, #c23a62 0%, #8f2142 100%);
+}
+
+.gradient-dark {
+  background: radial-gradient(36rem 18rem at 8% 110%, rgb(176 42 79 / 0.55), transparent 62%), linear-gradient(160deg, #23272e, #14171b);
+}
+
+.glow-soft {
+  background: linear-gradient(135deg, rgb(246 217 226 / 0.9), rgb(221 229 232 / 0.9));
+}
+
+/* ---------- Motion (all of it is switched off by prefers-reduced-motion below) ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.pulse-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s ease-out 0.35s forwards;
+}
+
+.pulse-loop {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.8s ease-in-out infinite alternate;
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+.lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-raised);
+  border-color: var(--color-line-strong);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .lift:hover {
+    transform: none;
+  }
 }
 
-/* Shared form control (inputs, select, textarea) */
+/* ---------- Shared form control ---------- */
 .control {
   width: 100%;
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  padding: 0.75rem 0.9rem;
+  padding: 0.8rem 0.95rem;
   color: var(--color-ink);
-  font-size: 1rem; /* 16px prevents iOS zoom-on-focus */
+  font-size: 1rem;
+  /* 16px prevents iOS zoom-on-focus */
   line-height: 1.5;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.control::placeholder { color: #71859b; }
-.control:hover { border-color: var(--color-ink-muted); }
-.control:focus-visible { outline: none; border-color: var(--color-brand-600); box-shadow: 0 0 0 4px rgb(23 92 196 / 0.18); }
-.control[aria-invalid="true"] { border-color: var(--color-high-fg); }
+
+.control::placeholder {
+  color: #7a828c;
+}
+
+.control:hover {
+  border-color: var(--color-ink-muted);
+}
+
+.control:focus-visible {
+  outline: none;
+  border-color: var(--color-brand-600);
+  box-shadow: 0 0 0 4px rgb(176 42 79 / 0.18);
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--color-high-fg);
+}
+
+select.control {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23566b82' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+}
